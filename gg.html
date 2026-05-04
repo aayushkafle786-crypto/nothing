@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sangam | The Tall Legend</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+        :root {
+            --primary: #6366f1;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            position: fixed;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #6366f1;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: all 0.1s ease;
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .custom-cursor { display: block; }
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #1e2937 0%, #312e81 100%);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #6366f1;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .tall-text {
+            font-size: 7rem;
+            line-height: 1;
+            font-weight: 900;
+            opacity: 0.1;
+            user-select: none;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+
+    <!-- Custom Cursor -->
+    <div id="customCursor" class="custom-cursor"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full bg-zinc-950/80 backdrop-blur-lg z-50 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <h1 class="text-3xl font-bold tracking-tighter">Sangam.</h1>
+            <div class="flex gap-8 text-lg">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#legacy" class="nav-link">The 5-Year Video</a>
+                <a href="#talllife" class="nav-link">Tall Life</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-bg min-h-screen flex items-center relative">
+        <div class="max-w-7xl mx-auto px-6 pt-20 grid md:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right">
+                <h2 class="text-indigo-400 text-xl tracking-[4px] mb-3">CLASS OF 2026 • NEPAL</h2>
+                <h1 class="text-7xl md:text-8xl font-bold leading-none mb-6">
+                    SANGAM<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">THE TALL LEGEND</span>
+                </h1>
+                <p class="text-2xl text-zinc-400 mb-8">
+                    17 years old • 11th Grade • Average marks • 
+                    <span class="text-white font-semibold">Extraordinary height</span>
+                </p>
+                <div class="flex gap-4">
+                    <button onclick="document.getElementById('legacy').scrollIntoView({behavior:'smooth'})"
+                            class="px-8 py-4 bg-white text-black font-semibold rounded-2xl hover:bg-indigo-500 hover:text-white transition-all">
+                        Watch My Legendary Video →
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative" data-aos="fade-left">
+                <div class="tall-text absolute -top-20 -right-10">6'2"</div>
+                <img src="https://via.placeholder.com/600x800/4f46e5/ffffff?text=SANGAM" 
+                     class="rounded-3xl shadow-2xl" alt="Sangam">
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 animate-bounce">
+            <i class="fa-solid fa-chevron-down text-4xl"></i>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-24 bg-zinc-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-16" data-aos="fade-up">Average Student.<br>Legendary Presence.</h2>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="bg-zinc-800/50 p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-2xl mb-4">Studies</h3>
+                    <p class="text-zinc-400">Proudly average. Still breathing. Currently surviving 11th grade with dignity and occasional all-nighters.</p>
+                </div>
+                <div class="bg-zinc-800/50 p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-2xl mb-4">Height Status</h3>
+                    <p class="text-zinc-400">Tall enough to change ceiling bulbs without a stool. Gets asked "How's the weather up there?" at least 47 times a week.</p>
+                </div>
+                <div class="bg-zinc-800/50 p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-2xl mb-4">Superpower</h3>
+                    <p class="text-zinc-400">Making short people feel safe and tall people feel threatened. Also really good at reaching the last packet of chips on the top shelf.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5 Year Old Video -->
+    <section id="legacy" class="py-24 bg-black">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold mb-6" data-aos="fade-up">When I Was 12 Years Old...</h2>
+            <p class="text-zinc-400 mb-12 text-xl">Proof that I've always been this cool.</p>
+            
+            <div class="aspect-video bg-zinc-900 rounded-3xl overflow-hidden shadow-2xl border border-white/10" data-aos="fade-up">
+                <!-- Replace this with your actual 5-year-old video URL -->
+                <video controls class="w-full h-full">
+                    <source src="videos.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <p class="text-sm text-zinc-500 mt-4">★ Original footage from 5 years ago. Do not judge my fashion sense.</p>
+        </div>
+    </section>
+
+    <!-- Tall Life -->
+    <section id="talllife" class="py-24 bg-zinc-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-16" data-aos="fade-up">The Tall Life Chronicles</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-8">
+                    <div class="flex gap-6" data-aos="fade-right">
+                        <div class="text-6xl">🪑</div>
+                        <div>
+                            <h3 class="text-2xl font-semibold">Leg Room Problems</h3>
+                            <p class="text-zinc-400">Cinema seats? Torture devices. Bus rides? Yoga class.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6" data-aos="fade-right" data-aos-delay="100">
+                        <div class="text-6xl">📸</div>
+                        <div>
+                            <h3 class="text-2xl font-semibold">Photo Bombs</h3>
+                            <p class="text-zinc-400">I don't try to be in every photo. My head just naturally appears at the top.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-600 to-purple-600 p-10 rounded-3xl text-center" data-aos="zoom-in">
+                    <p class="text-6xl font-bold mb-4">6'2"</p>
+                    <p class="text-2xl">and still growing...</p>
+                    <p class="mt-8 text-lg opacity-90">Warning: May cause neck pain to short friends while talking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-black py-20">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-8">Let's Connect</h2>
+            <p class="text-zinc-400 mb-10">Currently accepting compliments about my height and serious business opportunities.</p>
+            
+            <div class="flex justify-center gap-8 text-4xl mb-12">
+                <a href="#" class="hover:text-indigo-400 transition-colors"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-indigo-400 transition-colors"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="hover:text-indigo-400 transition-colors"><i class="fab fa-youtube"></i></a>
+            </div>
+            
+            <p class="text-zinc-500">Made with respect for Sangam's height • 2026</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            duration: 1000,
+        });
+
+        // Custom Cursor
+        const cursor = document.getElementById('customCursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Make cursor bigger on hover over links and buttons
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.width = '40px';
+                cursor.style.height = '40px';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.width = '24px';
+                cursor.style.height = '24px';
+            });
+        });
+
+        console.log("%cSangam's $50k website loaded successfully 🔥", "color: #6366f1; font-size: 14px;");
+    </script>
+</body>
+</html>
